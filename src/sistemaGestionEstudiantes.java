@@ -9,11 +9,14 @@ class Estudiante {
     // Atributos privados: solo accesibles dentro de esta clase
     private final String nombre;
     private final String id;
+    private final String contador;
+
 
     /**
      * Constructor para inicializar un nuevo estudiante.
      */
-    public Estudiante(String id, String nombre) {
+    public Estudiante(String contador, String id, String nombre) {
+        this.contador = contador;
         this.id = id;
         this.nombre = nombre;
     }
@@ -34,7 +37,7 @@ class Estudiante {
      */
     public String toString() {
 
-        return String.format("ID: [%-10s] | Nombre: %-15s", id, nombre);
+        return String.format("ITEM: [%2s] | ID: [%-10s] | Nombre: %-15s", contador, id, nombre);
     }
 }
 
@@ -53,6 +56,7 @@ public class sistemaGestionEstudiantes {
      */
     public void ejecutarMenu() {
         int opcion = 0;
+        int item = 0;
         do {
             menu();
 
@@ -65,10 +69,12 @@ public class sistemaGestionEstudiantes {
                 continue; // Reinicia el bucle
             }
 
+
             // Estructura de control para ejecutar la acción según la opción
             switch (opcion) {
                 case 1:
-                    agregarEstudiante();
+                    item++;
+                    agregarEstudiante(item);
                     break;
                 case 2:
                     mostrarEstudiantes();
@@ -88,16 +94,19 @@ public class sistemaGestionEstudiantes {
 
     /**
      * Solicita datos al usuario y crea una nueva instancia de Estudiante.
+     * @param item 
      */
-    private void agregarEstudiante() {
+    private void agregarEstudiante(int item) {
         System.out.println("\n--- REGISTRO DE NUEVO ESTUDIANTE ---");
         System.out.print("ID: ");
         String id = teclado.nextLine();
         System.out.print("Nombre: ");
         String nombre = teclado.nextLine();
 
+        String contador = Integer.toString(item);
+
         // Creamos el objeto y lo añadimos a la colección ArrayList
-        listaEstudiantes.add(new Estudiante(id, nombre));
+        listaEstudiantes.add(new Estudiante(contador, id, nombre));
         System.out.println(">> ¡Estudiante guardado con éxito!");
     }
 
